@@ -1,31 +1,49 @@
 # Reuniones Scrum – MesaYa
 
-## Descripción
+## 1. Introducción
 
-En esta sección se registrarán las reuniones realizadas por el equipo durante el desarrollo del proyecto MesaYa, con el propósito de organizar las actividades, revisar los avances y mejorar el proceso de trabajo.
+En esta sección se documentan las reuniones y actividades de seguimiento realizadas durante el desarrollo del proyecto MesaYa, utilizando la metodología ágil Scrum.
 
-## Tipos de reuniones
+Estas reuniones permiten organizar el trabajo, revisar los avances, identificar dificultades y evaluar los resultados obtenidos en cada Sprint.
 
-### 1. Sprint Planning
-Reunión inicial en la que se establece el objetivo del Sprint y se seleccionan las historias de usuario que se trabajarán.
+## 2. Roles del equipo Scrum
 
-### 2. Daily Scrum
-Reunión de seguimiento para conocer los avances, las próximas actividades y los obstáculos que puedan presentarse.
+| Integrante | Rol | Responsabilidad |
+|---|---|---|
+| Melina | Product Owner | Definir y priorizar los requisitos del producto. |
+| Ada | Scrum Master | Facilitar el proceso Scrum y apoyar al equipo. |
+| Franklin | Desarrollador | Implementar las funcionalidades asignadas. |
+| Crisbell | Desarrolladora | Implementar las funcionalidades asignadas. |
 
-### 3. Sprint Review
-Reunión en la que se presentan y verifican las funcionalidades desarrolladas durante el Sprint.
+## 3. Tipos de reuniones Scrum
 
-### 4. Sprint Retrospective
-Reunión en la que el equipo analiza qué funcionó bien, qué dificultades encontró y qué aspectos puede mejorar.
+### 3.1 Sprint Planning (Planificación del Sprint)
 
-## Registro de reuniones
+Reunión destinada a establecer el objetivo del Sprint, seleccionar las historias de usuario que se trabajarán y distribuir las responsabilidades entre los integrantes.
 
-Para cada reunión se documentará:
+### 3.2 Daily Scrum (Reunión diaria)
+
+Espacio breve de seguimiento en el que los integrantes comparten sus avances, las actividades pendientes y los obstáculos que puedan afectar el desarrollo.
+
+### 3.3 Sprint Review (Revisión del Sprint)
+
+Reunión en la que se presentan las funcionalidades desarrolladas y se revisa si se alcanzó el objetivo establecido para el Sprint.
+
+### 3.4 Sprint Retrospective (Retrospectiva del Sprint)
+
+Espacio de reflexión en el que el equipo identifica qué funcionó bien, qué dificultades surgieron y qué aspectos puede mejorar en el siguiente Sprint.
+
+## 4. Registro de reuniones
+
+Las reuniones deberán registrarse indicando:
+
 - Fecha.
 - Tipo de reunión.
+- Sprint correspondiente.
 - Participantes.
 - Temas tratados.
-- Acuerdos.
-- Actividades pendientes.
+- Acuerdos y compromisos.
 
-**Nota:** Se registrarán las reuniones que realmente se hayan realizado, sin inventar fechas ni acuerdos.
+## 5. Evidencias
+
+Las capturas de pantalla, fotografías, enlaces o documentos que demuestren las reuniones y acuerdos del equipo se incluirán como evidencias cuando estén disponibles.
