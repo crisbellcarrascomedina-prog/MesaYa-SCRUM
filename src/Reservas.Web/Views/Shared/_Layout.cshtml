@@ -1,0 +1,146 @@
+@{
+    var autenticado = User.Identity?.IsAuthenticated == true;
+    var rolTexto = User.FindFirst(ClaimTypes.Role)?.Value ?? string.Empty;
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+    var accion = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+    string Activo(string controlador, string? act = null)
+        => string.Equals(ctrl, controlador, StringComparison.OrdinalIgnoreCase)
+           && (act is null || string.Equals(accion, act, StringComparison.OrdinalIgnoreCase)) ? "active" : string.Empty;
+    async Task<bool> Puede(string permiso) => autenticado && (await Autorizacion.AuthorizeAsync(User, null, permiso)).Succeeded;
+
+    var puedeMisReservas = await Puede(Permisos.ReservasVerPropias);
+    var puedePanel = await Puede(Permisos.PanelVer);
+    var puedeGestionar = await Puede(Permisos.ReservasGestionar);
+    var puedeMisRestaurantes = await Puede(Permisos.RestaurantesEditar);
+    var puedeUsuarios = await Puede(Permisos.UsuariosVer);
+    var puedeRoles = await Puede(Permisos.RolesVer);
+    var puedeAuditoria = await Puede(Permisos.AuditoriaVer);
+    var puedeNotificaciones = await Puede(Permisos.NotificacionesVer);
+    var tituloReservas = puedeMisReservas;
+    var tituloRestaurante = puedePanel || puedeGestionar || puedeMisRestaurantes || puedeNotificaciones;
+    var tituloSeguridad = puedeUsuarios || puedeRoles || puedeAuditoria;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · MesaYa</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+@if (autenticado)
+{
+    <div class="app-shell">
+        <div class="sidebar-col d-print-none">
+            <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="menuLateral" aria-labelledby="menuLateralTitulo">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title text-white" id="menuLateralTitulo">🍽️ MesaYa</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Cerrar"></button>
+                </div>
+                <div class="offcanvas-body flex-column">
+                    <a class="brand d-none d-lg-flex" asp-controller="Home" asp-action="Index">
+                        <span class="brand-icon">🍽️</span>
+                        <span>MesaYa<br /><small>Tu mesa, sin llamadas</small></span>
+                    </a>
+                    <ul class="nav flex-column w-100">
+                        <li><a class="nav-link @Activo("Home")" asp-controller="Home" asp-action="Index"><i class="bi bi-shop"></i> Restaurantes</a></li>
+                        @if (tituloReservas)
+                        {
+                            <li class="nav-title">Mis reservas</li>
+                            <li><a class="nav-link @Activo("Reservas")" asp-controller="Reservas" asp-action="Mis"><i class="bi bi-calendar-check"></i> Mis reservas</a></li>
+                        }
+                        @if (tituloRestaurante)
+                        {
+                            <li class="nav-title">Mi restaurante</li>
+                            @if (puedePanel)
+                            {
+                                <li><a class="nav-link @Activo("Panel", "Index")" asp-controller="Panel" asp-action="Index"><i class="bi bi-speedometer2"></i> Panel de hoy</a></li>
+                            }
+                            @if (puedeGestionar)
+                            {
+                                <li><a class="nav-link @Activo("Panel", "Reservas")" asp-controller="Panel" asp-action="Reservas"><i class="bi bi-journal-check"></i> Reservas recibidas</a></li>
+                            }
+                            @if (puedeMisRestaurantes)
+                            {
+                                <li><a class="nav-link @Activo("Restaurantes", "Mis")" asp-controller="Restaurantes" asp-action="Mis"><i class="bi bi-building"></i> Mis restaurantes y mesas</a></li>
+                            }
+                            @if (puedeNotificaciones)
+                            {
+                                <li><a class="nav-link @Activo("Notificaciones")" asp-controller="Notificaciones" asp-action="Index"><i class="bi bi-envelope-paper"></i> Correos enviados</a></li>
+                            }
+                        }
+                        @if (tituloSeguridad)
+                        {
+                            <li class="nav-title">Seguridad</li>
+                            @if (puedeUsuarios)
+                            {
+                                <li><a class="nav-link @Activo("Usuarios")" asp-controller="Usuarios" asp-action="Index"><i class="bi bi-people"></i> Usuarios</a></li>
+                            }
+                            @if (puedeRoles)
+                            {
+                                <li><a class="nav-link @Activo("Roles")" asp-controller="Roles" asp-action="Index"><i class="bi bi-shield-lock"></i> Roles y permisos</a></li>
+                            }
+                            @if (puedeAuditoria)
+                            {
+                                <li><a class="nav-link @Activo("Auditoria")" asp-controller="Auditoria" asp-action="Index"><i class="bi bi-journal-text"></i> Bitácora</a></li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </aside>
+        </div>
+
+        <div class="content-wrap">
+            <header class="topbar d-print-none">
+                <button class="btn btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral" aria-controls="menuLateral" aria-label="Abrir menú">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div class="dropdown ms-auto">
+                    <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle"></i> @(User.Identity?.Name)
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><span class="dropdown-item-text small text-muted">Rol: @rolTexto</span></li>
+                        <li><hr class="dropdown-divider" /></li>
+                        <li>
+                            <form asp-controller="Account" asp-action="Logout" method="post">
+                                <button type="submit" class="dropdown-item"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </header>
+
+            <main class="main-content">
+                @await Html.PartialAsync("_Mensajes")
+                @RenderBody()
+            </main>
+
+            <footer class="foot d-print-none">MesaYa · Reservas para restaurantes · Arquitectura Limpia · ASP.NET Core MVC + SQL Server</footer>
+        </div>
+    </div>
+}
+else
+{
+    <nav class="navbar navbar-expand bg-white border-bottom mb-4 d-print-none">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" asp-controller="Home" asp-action="Index">🍽️ MesaYa</a>
+            <div class="ms-auto d-flex gap-2">
+                <a class="btn btn-outline-primary btn-sm" asp-controller="Account" asp-action="Login">Iniciar sesión</a>
+                <a class="btn btn-primary btn-sm" asp-controller="Account" asp-action="Registro">Crear cuenta</a>
+            </div>
+        </div>
+    </nav>
+    <main class="container pb-5">
+        @await Html.PartialAsync("_Mensajes")
+        @RenderBody()
+    </main>
+}
+
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

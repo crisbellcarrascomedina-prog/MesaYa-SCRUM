@@ -1,0 +1,22 @@
+@model DashboardDto
+@{
+    ViewData["Title"] = "Panel de hoy";
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+        <h1 class="h3 mb-0">Panel de hoy</h1>
+        <p class="text-muted small mb-0">
+            <span id="estado-conexion" class="badge text-bg-secondary">Conectando…</span>
+            Se actualiza solo cuando llega o cambia una reserva.
+        </p>
+    </div>
+    <a class="btn btn-outline-primary" asp-action="Reservas"><i class="bi bi-journal-check"></i> Todas las reservas</a>
+</div>
+<div id="panel-contenido" data-url="@Url.Action("Contenido", "Panel")">
+    <partial name="_Contenido" model="Model" />
+</div>
+
+@section Scripts {
+    <script src="~/lib/signalr/signalr.min.js"></script>
+    <script src="~/js/panel.js" asp-append-version="true"></script>
+}

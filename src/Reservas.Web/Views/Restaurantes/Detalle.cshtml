@@ -1,0 +1,52 @@
+@model RestauranteDto
+@{
+    ViewData["Title"] = Model.Nombre;
+    var autenticado = User.Identity?.IsAuthenticated == true;
+    var puedeReservar = autenticado && (await Autorizacion.AuthorizeAsync(User, null, Permisos.ReservasCrear)).Succeeded;
+}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-body">
+                <h1 class="h3">@Model.Nombre</h1>
+                <p class="text-muted"><i class="bi bi-geo-alt"></i> @Model.Direccion
+                    @if (!string.IsNullOrWhiteSpace(Model.Telefono)) { <span class="ms-3"><i class="bi bi-telephone"></i> @Model.Telefono</span> }
+                </p>
+                @if (!string.IsNullOrWhiteSpace(Model.Descripcion)) { <p>@Model.Descripcion</p> }
+
+                <h2 class="h5 mt-4">Menú</h2>
+                @if (Model.Platos.Count == 0)
+                {
+                    <p class="text-muted">El restaurante aún no publicó su menú.</p>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var plato in Model.Platos) { <li class="list-group-item">@plato</li> }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-body">
+                <h2 class="h5">Información</h2>
+                <ul class="list-unstyled small mb-3">
+                    <li><i class="bi bi-clock"></i> Horario: <strong>@Model.Horario</strong></li>
+                    <li><i class="bi bi-hourglass-split"></i> Cada reserva dura @Model.DuracionReservaMinutos min</li>
+                    <li><i class="bi bi-grid-3x3-gap"></i> @Model.MesasActivas mesa(s) disponibles</li>
+                </ul>
+                @if (puedeReservar)
+                {
+                    <a class="btn btn-primary w-100" asp-controller="Reservas" asp-action="Nueva" asp-route-id="@Model.Id"><i class="bi bi-calendar-plus"></i> Reservar mesa</a>
+                }
+                else if (!autenticado)
+                {
+                    <a class="btn btn-primary w-100" asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Nueva", "Reservas", new { id = Model.Id })"><i class="bi bi-box-arrow-in-right"></i> Inicia sesión para reservar</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+<a class="btn btn-link mt-3 ps-0" asp-controller="Home" asp-action="Index"><i class="bi bi-arrow-left"></i> Volver a los restaurantes</a>

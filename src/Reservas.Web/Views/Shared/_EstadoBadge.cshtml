@@ -1,0 +1,15 @@
+@model EstadoReserva
+@{
+    var (clase, texto) = Model switch
+    {
+        EstadoReserva.Pendiente => ("text-bg-warning", "Pendiente"),
+        EstadoReserva.Aprobada => ("text-bg-success", "Aprobada"),
+        EstadoReserva.Rechazada => ("text-bg-danger", "Rechazada"),
+        EstadoReserva.Cancelada => ("text-bg-secondary", "Cancelada"),
+        EstadoReserva.EnMesa => ("text-bg-primary", "En mesa"),
+        EstadoReserva.Completada => ("text-bg-info", "Completada"),
+        EstadoReserva.NoShow => ("text-bg-dark", "No-show"),
+        _ => ("text-bg-light", Model.ToString())
+    };
+}
+<span class="badge @clase">@texto</span>

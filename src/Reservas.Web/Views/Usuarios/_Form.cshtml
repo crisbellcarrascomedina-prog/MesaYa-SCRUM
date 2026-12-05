@@ -1,0 +1,51 @@
+@model UsuarioFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Email" class="form-label"></label>
+        @if (Model.Id == 0)
+        {
+            <input asp-for="Email" class="form-control" maxlength="120" autocomplete="off" />
+        }
+        else
+        {
+            <input asp-for="Email" class="form-control" readonly />
+            <div class="form-text">El correo no se puede cambiar.</div>
+        }
+        <span asp-validation-for="Email" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="NombreCompleto" class="form-label"></label>
+        <input asp-for="NombreCompleto" class="form-control" maxlength="120" />
+        <span asp-validation-for="NombreCompleto" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Rol" class="form-label"></label>
+        <select asp-for="Rol" class="form-select">
+            @foreach (var r in Model.RolesDisponibles)
+            {
+                <option value="@r">@r</option>
+            }
+        </select>
+        <span asp-validation-for="Rol" class="text-danger small"></span>
+    </div>
+    @if (Model.Id == 0)
+    {
+        <div class="col-md-6">
+            <label asp-for="Telefono" class="form-label"></label>
+            <input asp-for="Telefono" class="form-control" maxlength="30" />
+            <span asp-validation-for="Telefono" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="Password" class="text-danger small"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="ConfirmarPassword" class="form-label"></label>
+            <input asp-for="ConfirmarPassword" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmarPassword" class="text-danger small"></span>
+        </div>
+    }
+</div>

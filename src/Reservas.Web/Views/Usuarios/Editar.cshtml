@@ -1,0 +1,12 @@
+@model UsuarioFormViewModel
+@{
+    ViewData["Title"] = "Editar usuario";
+}
+<h1 class="h3 mb-3">Editar usuario: @Model.Email</h1>
+<form asp-action="Editar" asp-route-id="@Model.Id" method="post" class="card card-body">
+    <partial name="_Form" model="Model" />
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Guardar cambios</button>
+        <a class="btn btn-outline-secondary" asp-action="Index">Cancelar</a>
+    </div>
+</form>

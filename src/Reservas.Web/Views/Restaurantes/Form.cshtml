@@ -1,0 +1,55 @@
+@model RestauranteFormViewModel
+@{
+    var editando = Model.Id > 0;
+    ViewData["Title"] = editando ? "Editar restaurante" : "Nuevo restaurante";
+}
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+<form asp-action="@(editando ? "Editar" : "Crear")" asp-route-id="@(editando ? Model.Id : null)" method="post" class="card card-body">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-8">
+            <label asp-for="Nombre" class="form-label"></label>
+            <input asp-for="Nombre" class="form-control" maxlength="120" />
+            <span asp-validation-for="Nombre" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Telefono" class="form-label"></label>
+            <input asp-for="Telefono" class="form-control" maxlength="30" />
+            <span asp-validation-for="Telefono" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Direccion" class="form-label"></label>
+            <input asp-for="Direccion" class="form-control" maxlength="200" />
+            <span asp-validation-for="Direccion" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Descripcion" class="form-label"></label>
+            <textarea asp-for="Descripcion" class="form-control" rows="2" maxlength="500"></textarea>
+            <span asp-validation-for="Descripcion" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="HoraApertura" class="form-label"></label>
+            <input asp-for="HoraApertura" type="time" class="form-control" />
+            <span asp-validation-for="HoraApertura" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="HoraCierre" class="form-label"></label>
+            <input asp-for="HoraCierre" type="time" class="form-control" />
+            <span asp-validation-for="HoraCierre" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="DuracionReservaMinutos" class="form-label"></label>
+            <input asp-for="DuracionReservaMinutos" type="number" min="30" max="240" step="15" class="form-control" />
+            <span asp-validation-for="DuracionReservaMinutos" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Menu" class="form-label"></label>
+            <textarea asp-for="Menu" class="form-control" rows="6" maxlength="2000"></textarea>
+            <span asp-validation-for="Menu" class="text-danger small"></span>
+        </div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Guardar</button>
+        <a class="btn btn-outline-secondary" asp-action="Mis">Cancelar</a>
+    </div>
+</form>

@@ -1,0 +1,65 @@
+@model AuditoriaListadoViewModel
+@{
+    ViewData["Title"] = "Bitácora de auditoría";
+    var filtros = new Dictionary<string, string?>
+    {
+        ["desde"] = Model.Desde.ToString("yyyy-MM-dd"),
+        ["hasta"] = Model.Hasta.ToString("yyyy-MM-dd"),
+        ["texto"] = Model.Texto
+    };
+    var pag = PaginacionViewModel.De(Model.Pagina, "Index", "Auditoria", filtros);
+}
+<div class="mb-3">
+    <h1 class="h3 mb-0">Bitácora de auditoría</h1>
+    <p class="text-muted small mb-0">Quién creó, modificó o eliminó datos, y los inicios de sesión. Las contraseñas nunca se muestran.</p>
+</div>
+
+<form method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-6 col-md-3">
+            <label for="desde" class="form-label small mb-1">Desde</label>
+            <input type="date" id="desde" name="desde" value="@Model.Desde.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div class="col-6 col-md-3">
+            <label for="hasta" class="form-label small mb-1">Hasta</label>
+            <input type="date" id="hasta" name="hasta" value="@Model.Hasta.ToString("yyyy-MM-dd")" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label for="texto" class="form-label small mb-1">Usuario, acción, entidad o campo</label>
+            <input type="search" id="texto" name="texto" value="@Model.Texto" class="form-control" placeholder="Ej. Reserva, Estado, correo del usuario" />
+        </div>
+        <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-outline-primary"><i class="bi bi-search"></i> Filtrar</button>
+        </div>
+    </div>
+</form>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr><th>Fecha y hora</th><th>Usuario</th><th>Acción</th><th>Entidad</th><th>Campo</th><th>Valor anterior</th><th>Valor nuevo</th></tr>
+            </thead>
+            <tbody>
+            @foreach (var a in Model.Pagina.Items)
+            {
+                var entidad = a.EntidadId is null ? a.Entidad : a.Entidad + " #" + a.EntidadId;
+                <tr>
+                    <td class="text-nowrap">@a.FechaLocal.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                    <td>@a.Usuario</td>
+                    <td><span class="badge text-bg-light border">@a.Accion</span></td>
+                    <td>@entidad</td>
+                    <td>@a.Campo</td>
+                    <td class="small text-break">@a.ValorAnterior</td>
+                    <td class="small text-break">@a.ValorNuevo</td>
+                </tr>
+            }
+            @if (Model.Pagina.Items.Count == 0)
+            {
+                <tr><td colspan="7" class="text-center text-muted py-4">No hay registros en el período seleccionado.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+<partial name="_Paginacion" model="pag" />

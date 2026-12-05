@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Error";
+}
+<div class="alert alert-danger">
+    <h1 class="h4"><i class="bi bi-exclamation-triangle"></i> Ocurrió un error</h1>
+    <p class="mb-1">Ocurrió un problema al procesar la solicitud. Intente de nuevo; si persiste, avise al administrador.</p>
+    @if (ViewData["RequestId"] is string id)
+    {
+        <small class="text-muted">Id de solicitud: <code>@id</code></small>
+    }
+</div>
+<a class="btn btn-primary" href="/">Volver al inicio</a>

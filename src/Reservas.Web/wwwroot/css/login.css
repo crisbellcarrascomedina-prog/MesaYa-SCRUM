@@ -1,0 +1,271 @@
+/* Página de acceso: panel de marca + formulario (mismo diseño que VETCLINIC, con paleta de la pescadería) */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --primary: #8a3220;
+    --primary-2: #b4452a;
+    --accent: #f4a261;
+    --accent-soft: #fbe4da;
+    --text: #2b211d;
+    --text-2: #6f5f59;
+    --text-3: #a89690;
+    --border: #eaddd7;
+    --danger: #e0574c;
+}
+
+html, body { height: 100%; }
+
+body {
+    font-family: 'DM Sans', -apple-system, 'Segoe UI', sans-serif;
+    background: #faf3ef;
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ---------- Izquierda: panel de marca ---------- */
+.brand-panel {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    background: linear-gradient(160deg, var(--primary) 0%, var(--primary-2) 55%, #8a3220 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 56px 64px;
+    overflow: hidden;
+}
+
+.brand-panel::before, .brand-panel::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(10px);
+    opacity: .5;
+}
+.brand-panel::before {
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(244, 162, 97, .35), transparent 70%);
+    top: -140px; right: -120px;
+    animation: flotar1 9s ease-in-out infinite;
+}
+.brand-panel::after {
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(255, 255, 255, .10), transparent 70%);
+    bottom: -100px; left: -80px;
+    animation: flotar2 11s ease-in-out infinite;
+}
+
+@keyframes flotar1 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(-24px, 26px); }
+}
+@keyframes flotar2 {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, -18px); }
+}
+
+/* Patrón de escamas (SVG incrustado, sin archivos externos) */
+.scale-field {
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40' viewBox='0 0 60 40'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.07' stroke-width='1.5'%3E%3Cpath d='M0 20a15 15 0 0 1 30 0a15 15 0 0 1 30 0'/%3E%3Cpath d='M-15 40a15 15 0 0 1 30 0a15 15 0 0 1 30 0a15 15 0 0 1 30 0'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 60px 40px;
+    pointer-events: none;
+}
+
+.brand-top { position: relative; z-index: 2; }
+
+.brand-mark { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 46px; }
+
+.brand-mark__icon {
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.brand-mark__text { font-weight: 800; font-size: 1.32rem; letter-spacing: -.01em; line-height: 1.05; }
+.brand-mark__text span {
+    display: block;
+    font-weight: 500;
+    font-size: .68rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 3px;
+}
+
+.brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .16);
+    padding: 7px 16px 7px 12px;
+    border-radius: 40px;
+    font-size: .78rem;
+    font-weight: 500;
+    margin-bottom: 26px;
+}
+
+.brand-headline {
+    font-weight: 700;
+    font-size: 2.5rem;
+    line-height: 1.15;
+    letter-spacing: -.03em;
+    max-width: 460px;
+    margin-bottom: 18px;
+}
+.brand-headline em { font-style: normal; color: var(--accent); }
+
+.brand-sub { font-size: 1rem; color: rgba(255, 255, 255, .72); max-width: 400px; line-height: 1.65; }
+
+.brand-stats {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 36px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+}
+.brand-stats__item strong { display: block; font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; }
+.brand-stats__item span { font-size: .74rem; color: rgba(255, 255, 255, .6); letter-spacing: .02em; }
+
+/* ---------- Derecha: formulario ---------- */
+.login-panel {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: #fff;
+}
+.login-box { width: 100%; max-width: 400px; }
+
+.login-box__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .74rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--primary-2);
+    margin-bottom: 14px;
+}
+.login-box__eyebrow::before { content: ''; width: 18px; height: 2px; background: var(--accent); border-radius: 2px; }
+
+.login-box h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -.02em; color: var(--text); margin-bottom: 6px; }
+.login-box p.lead { color: var(--text-3); font-size: .92rem; margin-bottom: 32px; }
+
+.field { margin-bottom: 18px; }
+.field label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--text-2);
+    margin-bottom: 7px;
+}
+.field label i { color: var(--primary-2); font-size: .95rem; }
+
+.field-shell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--border);
+    border-radius: 13px;
+    background: #fffaf7;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.field-shell:focus-within { border-color: var(--accent); background: #fff; box-shadow: 0 0 0 4px var(--accent-soft); }
+.field-shell input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 13px 14px;
+    font-size: .93rem;
+    font-family: inherit;
+    color: var(--text);
+    min-width: 0;
+}
+.field-shell input::placeholder { color: var(--text-3); }
+.field-shell .toggle-eye {
+    border: none;
+    background: none;
+    color: var(--text-3);
+    padding: 0 14px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    transition: color .15s;
+}
+.field-shell .toggle-eye:hover { color: var(--text-2); }
+
+.field-error { font-size: .76rem; color: var(--danger); margin-top: 5px; display: block; }
+
+.field-row { display: flex; align-items: center; justify-content: space-between; margin: 22px 0 26px; }
+.remember { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--text-2); user-select: none; }
+.remember input { width: 16px; height: 16px; accent-color: var(--primary-2); cursor: pointer; }
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(135deg, var(--primary-2), #8a3220);
+    color: #fff;
+    font-weight: 700;
+    font-size: .95rem;
+    letter-spacing: -.01em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    box-shadow: 0 10px 24px -10px rgba(106, 38, 24, .5);
+}
+.btn-submit:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 16px 30px -10px rgba(106, 38, 24, .55); }
+.btn-submit:active { transform: translateY(0); }
+
+.divider-line { display: flex; align-items: center; gap: 12px; margin: 28px 0 20px; color: var(--text-3); font-size: .74rem; }
+.divider-line::before, .divider-line::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.login-footer { text-align: center; font-size: .85rem; color: var(--text-2); line-height: 1.55; }
+
+.alert-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #fdeceb;
+    border: 1px solid #f6c6c1;
+    color: #a3352b;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: .85rem;
+    margin-bottom: 22px;
+}
+.alert-box i { font-size: 1.05rem; margin-top: 1px; }
+.alert-box ul { list-style: none; margin: 0; padding: 0; }
+
+.copyright { margin-top: 34px; text-align: center; font-size: .72rem; color: var(--text-3); }
+
+@media (max-width: 900px) {
+    body { flex-direction: column; }
+    .brand-panel { padding: 40px 32px; min-height: 260px; }
+    .brand-headline { font-size: 1.9rem; }
+    .brand-stats { display: none; }
+    .login-panel { padding: 32px 24px; }
+}

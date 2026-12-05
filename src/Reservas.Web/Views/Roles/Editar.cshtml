@@ -1,0 +1,71 @@
+@model RolPermisosViewModel
+@{
+    ViewData["Title"] = "Permisos del rol " + Model.Rol;
+    var puedeEditar = (await Autorizacion.AuthorizeAsync(User, null, Permisos.RolesEditar)).Succeeded && !Model.Bloqueado;
+}
+<h1 class="h3 mb-1">Permisos del rol @Model.Rol</h1>
+@if (Model.Bloqueado)
+{
+    <div class="alert alert-info">El rol Administrador siempre tiene todos los permisos y no se puede modificar.</div>
+}
+else if (!puedeEditar)
+{
+    <div class="alert alert-info">Solo puede consultar los permisos de este rol.</div>
+}
+
+<form asp-action="Editar" asp-route-id="@Model.Rol" method="post">
+    <div class="row g-3">
+        @foreach (var modulo in Model.Modulos)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="card h-100">
+                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                        <strong>@modulo.Modulo</strong>
+                        @if (puedeEditar)
+                        {
+                            <div class="form-check mb-0">
+                                <input class="form-check-input marcar-modulo" type="checkbox" data-modulo="@modulo.Modulo" id="todos-@modulo.Modulo" />
+                                <label class="form-check-label small" for="todos-@modulo.Modulo">Todos</label>
+                            </div>
+                        }
+                    </div>
+                    <div class="card-body">
+                        @foreach (var permiso in modulo.Permisos)
+                        {
+                            <div class="form-check mb-2">
+                                <input class="form-check-input permiso" type="checkbox" name="permisos" value="@permiso.Nombre"
+                                       id="p-@permiso.Nombre" data-modulo="@modulo.Modulo" checked="@permiso.Marcado" disabled="@(!puedeEditar)" />
+                                <label class="form-check-label" for="p-@permiso.Nombre">
+                                    <strong>@permiso.Accion</strong>
+                                    <span class="d-block small text-muted">@permiso.Descripcion</span>
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        @if (puedeEditar)
+        {
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Guardar permisos</button>
+        }
+        <a class="btn btn-outline-secondary" asp-action="Index">Volver</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        (function () {
+            // "Todos" marca o desmarca todos los permisos de un módulo.
+            document.querySelectorAll('.marcar-modulo').forEach(function (maestro) {
+                maestro.addEventListener('change', function () {
+                    document.querySelectorAll('.permiso[data-modulo="' + maestro.dataset.modulo + '"]').forEach(function (c) {
+                        c.checked = maestro.checked;
+                    });
+                });
+            });
+        })();
+    </script>
+}

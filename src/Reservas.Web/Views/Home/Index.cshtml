@@ -1,0 +1,107 @@
+@model ListadoViewModel<RestauranteResumenDto>
+@{
+    ViewData["Title"] = "Restaurantes";
+    var autenticado = User.Identity?.IsAuthenticated == true;
+
+    // Aspecto de cada tarjeta según el tipo de cocina (se deduce del texto del perfil; no requiere cambios en la base de datos).
+    (string Icono, string Clase, string Etiqueta) Estilo(RestauranteResumenDto r)
+    {
+        var t = $"{r.Nombre} {r.Descripcion}".ToLowerInvariant();
+        if (t.Contains("sushi") || t.Contains("japon")) return ("bi-egg-fried", "tema-sushi", "Japonesa");
+        if (t.Contains("marisc") || t.Contains("pescad")) return ("bi-water", "tema-mar", "Mariscos");
+        if (t.Contains("trattoria") || t.Contains("pasta") || t.Contains("pizza")) return ("bi-cup-straw", "tema-italia", "Italiana");
+        if (t.Contains("parrilla") || t.Contains("carne") || t.Contains("brasa")) return ("bi-fire", "tema-parrilla", "Parrilla");
+        if (t.Contains("café") || t.Contains("cafe") || t.Contains("desayuno")) return ("bi-cup-hot", "tema-cafe", "Café y desayunos");
+        return ("bi-basket2", "tema-criolla", "Cocina criolla");
+    }
+}
+
+<section class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-inner">
+        <span class="hero-badge"><i class="bi bi-stars"></i> Tu mesa, sin llamadas</span>
+        <h1 class="hero-title">Reserva tu mesa <em>en segundos</em></h1>
+        <p class="hero-sub">Descubre los mejores restaurantes, mira el menú y el horario, elige fecha, hora y número de personas. Te confirmamos por correo.</p>
+
+        <form method="get" class="hero-search">
+            <i class="bi bi-search"></i>
+            <input type="search" name="texto" value="@Model.Texto" placeholder="Buscar por nombre o dirección…" aria-label="Buscar restaurantes" />
+            <button type="submit">Buscar</button>
+        </form>
+
+        <div class="hero-stats">
+            <div><strong>@Model.Pagina.TotalRegistros</strong><span>Restaurantes</span></div>
+            <div><strong>24/7</strong><span>Reserva en línea</span></div>
+            <div><strong>En vivo</strong><span>Disponibilidad de mesas</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="pasos">
+    <div class="paso"><span class="paso-num"><i class="bi bi-shop"></i></span><h3>1. Elige</h3><p>Explora perfiles con menú, horario y mesas.</p></div>
+    <div class="paso"><span class="paso-num"><i class="bi bi-calendar2-check"></i></span><h3>2. Reserva</h3><p>Indica fecha, hora y cuántas personas serán.</p></div>
+    <div class="paso"><span class="paso-num"><i class="bi bi-envelope-check"></i></span><h3>3. Confirma</h3><p>El restaurante aprueba y recibes un correo.</p></div>
+</section>
+
+<div class="d-flex align-items-end justify-content-between mb-3">
+    <div>
+        <h2 class="h4 fw-bold mb-0">@(string.IsNullOrWhiteSpace(Model.Texto) ? "Restaurantes destacados" : "Resultados de la búsqueda")</h2>
+        <p class="text-muted small mb-0">@Model.Pagina.TotalRegistros restaurante(s) con reserva en línea</p>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.Texto))
+    {
+        <a class="btn btn-outline-primary btn-sm" asp-action="Index"><i class="bi bi-x-circle"></i> Limpiar búsqueda</a>
+    }
+</div>
+
+<div class="row g-4">
+    @foreach (var r in Model.Pagina.Items)
+    {
+        var e = Estilo(r);
+        <div class="col-12 col-md-6 col-xl-4">
+            <article class="resto-card h-100">
+                <div class="resto-cover @e.Clase">
+                    <i class="bi @e.Icono resto-icono"></i>
+                    <span class="resto-tag">@e.Etiqueta</span>
+                </div>
+                <div class="resto-body">
+                    <h3 class="resto-nombre">@r.Nombre</h3>
+                    <p class="resto-dir"><i class="bi bi-geo-alt-fill"></i> @r.Direccion</p>
+                    @if (!string.IsNullOrWhiteSpace(r.Descripcion))
+                    {
+                        <p class="resto-desc">@r.Descripcion</p>
+                    }
+                    <ul class="resto-datos">
+                        <li><i class="bi bi-clock"></i> @r.Horario</li>
+                        <li><i class="bi bi-grid-3x3-gap"></i> @r.MesasActivas mesas</li>
+                        @if (!string.IsNullOrWhiteSpace(r.Telefono))
+                        {
+                            <li><i class="bi bi-telephone"></i> @r.Telefono</li>
+                        }
+                    </ul>
+                    <a class="btn btn-primary w-100 mt-auto" asp-controller="Restaurantes" asp-action="Detalle" asp-route-id="@r.Id">
+                        <i class="bi bi-calendar-plus"></i> Ver y reservar
+                    </a>
+                </div>
+            </article>
+        </div>
+    }
+    @if (Model.Pagina.TotalRegistros == 0)
+    {
+        <div class="col-12"><div class="alert alert-light text-center border">No se encontraron restaurantes.</div></div>
+    }
+</div>
+<partial name="_Paginacion" model="@PaginacionViewModel.De(Model.Pagina, "Index", "Home", new Dictionary<string, string?> { ["texto"] = Model.Texto })" />
+
+@if (!autenticado)
+{
+    <section class="cta">
+        <div>
+            <h2 class="h4 fw-bold mb-1">¿Tienes un restaurante?</h2>
+            <p class="mb-0">Gestiona tus mesas, horarios y reservas en tiempo real desde un solo panel.</p>
+        </div>
+        <a class="btn btn-light btn-lg" asp-controller="Account" asp-action="Registro"><i class="bi bi-person-plus"></i> Crear cuenta</a>
+    </section>
+}

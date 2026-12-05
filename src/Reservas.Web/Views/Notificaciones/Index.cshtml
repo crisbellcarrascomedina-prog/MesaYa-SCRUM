@@ -1,0 +1,73 @@
+@model NotificacionesViewModel
+@{
+    ViewData["Title"] = "Correos enviados";
+    var filtros = new Dictionary<string, string?> { ["estado"] = Model.Estado, ["texto"] = Model.Texto };
+    var sinConfigurar = Model.Pagina.Items.Any(n => n.Estado == EstadoEnvio.NoConfigurado);
+}
+<div class="mb-3">
+    <h1 class="h3 mb-0">Correos enviados</h1>
+    <p class="text-muted small mb-0">Registro de las notificaciones por correo: solicitud recibida, aprobación, rechazo, cancelación y recordatorios.</p>
+</div>
+
+@if (sinConfigurar)
+{
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle me-1"></i>
+        Hay correos que <strong>no salieron porque el SMTP no está configurado</strong>. Complete la sección <code>Correo</code> de
+        <code>appsettings.json</code> (host, remitente y contraseña de aplicación).
+    </div>
+}
+
+<form method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small" for="estado">Estado</label>
+            <select id="estado" name="estado" class="form-select">
+                <option value="">Todos</option>
+                @foreach (var e in Enum.GetValues<EstadoEnvio>())
+                {
+                    <option value="@e" selected="@(Model.Estado == e.ToString())">@e</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-7">
+            <label class="form-label small" for="texto">Destinatario o asunto</label>
+            <input id="texto" type="search" name="texto" value="@Model.Texto" class="form-control" placeholder="correo@ejemplo.com" />
+        </div>
+        <div class="col-md-2 d-grid"><button class="btn btn-primary" type="submit"><i class="bi bi-funnel"></i> Filtrar</button></div>
+    </div>
+</form>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Fecha</th><th>Tipo</th><th>Destinatario</th><th>Asunto</th><th>Estado</th><th>Reserva</th></tr></thead>
+            <tbody>
+            @foreach (var n in Model.Pagina.Items)
+            {
+                <tr>
+                    <td class="text-nowrap">@n.FechaLocal.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@n.TipoTexto</td>
+                    <td>@n.Destinatario</td>
+                    <td>@n.Asunto</td>
+                    <td>
+                        @switch (n.Estado)
+                        {
+                            case EstadoEnvio.Enviado: <span class="badge text-bg-success">Enviado</span> break;
+                            case EstadoEnvio.Fallido: <span class="badge text-bg-danger">Fallido</span> break;
+                            default: <span class="badge text-bg-warning">Sin SMTP</span> break;
+                        }
+                        @if (!string.IsNullOrWhiteSpace(n.Error) && n.Estado == EstadoEnvio.Fallido) { <div class="small text-danger">@n.Error</div> }
+                    </td>
+                    <td>@(n.ReservaId is int id ? $"#{id}" : "—")</td>
+                </tr>
+            }
+            @if (Model.Pagina.TotalRegistros == 0)
+            {
+                <tr><td colspan="6" class="text-center text-muted py-4">Todavía no se ha enviado ningún correo.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+<partial name="_Paginacion" model="@PaginacionViewModel.De(Model.Pagina, "Index", "Notificaciones", filtros)" />

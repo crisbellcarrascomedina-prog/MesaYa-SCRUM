@@ -1,0 +1,12 @@
+@using System.Security.Claims
+@using Reservas.Web
+@using Reservas.Web.Models
+@using Reservas.Application.Restaurantes
+@using Reservas.Application.Notificaciones
+@using Reservas.Application.Reservaciones
+@using Reservas.Application.Seguridad
+@using Reservas.Application.Listados
+@using Reservas.Domain.Entities
+@using Microsoft.AspNetCore.Authorization
+@inject IAuthorizationService Autorizacion
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers

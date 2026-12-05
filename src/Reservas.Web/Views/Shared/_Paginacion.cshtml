@@ -1,0 +1,37 @@
+@model PaginacionViewModel
+@using Microsoft.AspNetCore.Routing
+@{
+    string Enlace(int numero)
+    {
+        var valores = new RouteValueDictionary();
+        foreach (var filtro in Model.Filtros)
+        {
+            if (!string.IsNullOrWhiteSpace(filtro.Value)) valores[filtro.Key] = filtro.Value;
+        }
+        valores["pagina"] = numero;
+        return Url.Action(Model.Accion, Model.Controlador, valores) ?? "#";
+    }
+
+    var inicio = Math.Max(1, Model.PaginaActual - 2);
+    var fin = Math.Min(Model.TotalPaginas, Model.PaginaActual + 2);
+    var claseAnterior = Model.PaginaActual > 1 ? "page-item" : "page-item disabled";
+    var claseSiguiente = Model.PaginaActual < Model.TotalPaginas ? "page-item" : "page-item disabled";
+}
+@if (Model.Total > 0)
+{
+    <nav class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 d-print-none" aria-label="Paginación">
+        <small class="text-muted">Mostrando @Model.Desde–@Model.Hasta de @Model.Total</small>
+        @if (Model.TotalPaginas > 1)
+        {
+            <ul class="pagination pagination-sm mb-0">
+                <li class="@claseAnterior"><a class="page-link" href="@Enlace(Model.PaginaActual - 1)" aria-label="Anterior">&laquo;</a></li>
+                @for (var i = inicio; i <= fin; i++)
+                {
+                    var claseNumero = i == Model.PaginaActual ? "page-item active" : "page-item";
+                    <li class="@claseNumero"><a class="page-link" href="@Enlace(i)">@i</a></li>
+                }
+                <li class="@claseSiguiente"><a class="page-link" href="@Enlace(Model.PaginaActual + 1)" aria-label="Siguiente">&raquo;</a></li>
+            </ul>
+        }
+    </nav>
+}

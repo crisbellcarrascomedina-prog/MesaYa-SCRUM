@@ -1,0 +1,118 @@
+@model RegistroViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Crear cuenta";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MesaYa · Crear cuenta</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="brand-panel">
+        <div class="scale-field"></div>
+
+        <div class="brand-top">
+            <div class="brand-mark">
+                <div class="brand-mark__icon"><i class="bi bi-cup-hot"></i></div>
+                <div class="brand-mark__text">
+                    MesaYa
+                    <span>Tu mesa, sin llamadas</span>
+                </div>
+            </div>
+
+            <div class="brand-badge">
+                <i class="bi bi-shield-check"></i> Acceso seguro
+            </div>
+
+            <h1 class="brand-headline">
+                Reserva tu mesa <em>en segundos.</em>
+            </h1>
+            <p class="brand-sub">
+                Elige restaurante, fecha y hora. Te confirmamos por correo.
+            </p>
+        </div>
+
+        <div class="brand-stats">
+            <div class="brand-stats__item"><strong>0</strong><span>Dobles reservas de mesa</span></div>
+            <div class="brand-stats__item"><strong>En vivo</strong><span>Panel para el restaurante</span></div>
+            <div class="brand-stats__item"><strong>3 roles</strong><span>Permisos por módulo</span></div>
+        </div>
+    </div>
+
+    <div class="login-panel">
+        <div class="login-box">
+            <div class="login-box__eyebrow">Únete</div>
+            <h1>Crea tu cuenta</h1>
+            <p class="lead">Reserva mesas o administra las reservas de tu restaurante.</p>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert-box" role="alert">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <div asp-validation-summary="All"></div>
+                </div>
+            }
+
+            <form asp-action="Registro" asp-controller="Account" method="post" novalidate>
+                <div class="field">
+                    <label for="NombreCompleto"><i class="bi bi-person-fill"></i>Nombre completo</label>
+                    <div class="field-shell"><input asp-for="NombreCompleto" id="NombreCompleto" autocomplete="name" autofocus /></div>
+                    <span asp-validation-for="NombreCompleto" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label for="Email"><i class="bi bi-envelope-fill"></i>Correo electrónico</label>
+                    <div class="field-shell"><input asp-for="Email" id="Email" type="email" autocomplete="email" /></div>
+                    <span asp-validation-for="Email" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label for="Telefono"><i class="bi bi-telephone-fill"></i>Teléfono (opcional)</label>
+                    <div class="field-shell"><input asp-for="Telefono" id="Telefono" type="tel" autocomplete="tel" /></div>
+                    <span asp-validation-for="Telefono" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label for="inputPassword"><i class="bi bi-lock-fill"></i>Contraseña (mínimo 8 caracteres)</label>
+                    <div class="field-shell">
+                        <input asp-for="Password" id="inputPassword" type="password" autocomplete="new-password" />
+                        <button type="button" class="toggle-eye" onclick="togglePass()" aria-label="Mostrar u ocultar la contraseña"><i id="iconPass" class="bi bi-eye"></i></button>
+                    </div>
+                    <span asp-validation-for="Password" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label for="ConfirmarPassword"><i class="bi bi-lock-fill"></i>Confirmar contraseña</label>
+                    <div class="field-shell"><input asp-for="ConfirmarPassword" id="ConfirmarPassword" type="password" autocomplete="new-password" /></div>
+                    <span asp-validation-for="ConfirmarPassword" class="field-error"></span>
+                </div>
+                <div class="field-row">
+                    <label class="remember"><input asp-for="EsPropietario" id="EsPropietario" /> Tengo un restaurante y quiero administrar sus reservas</label>
+                </div>
+                <button type="submit" class="btn-submit"><i class="bi bi-person-plus"></i> Crear cuenta</button>
+            </form>
+
+            <div class="login-footer mt-3">¿Ya tienes cuenta? <a asp-action="Login">Inicia sesión</a></div>
+
+            <div class="copyright">
+                © @DateTime.Now.Year MesaYa
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePass() {
+            const input = document.getElementById('inputPassword');
+            const icon = document.getElementById('iconPass');
+            const mostrando = input.type === 'text';
+            input.type = mostrando ? 'password' : 'text';
+            icon.className = mostrando ? 'bi bi-eye' : 'bi bi-eye-slash';
+        }
+    </script>
+</body>
+</html>

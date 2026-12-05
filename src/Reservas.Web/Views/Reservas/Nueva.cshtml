@@ -1,0 +1,41 @@
+@model ReservaFormViewModel
+@{
+    ViewData["Title"] = "Reservar mesa";
+    var r = Model.Restaurante!;
+}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <h1 class="h3 mb-1">Reservar en @r.Nombre</h1>
+        <p class="text-muted">Horario: @r.Horario · Cada reserva dura @r.DuracionReservaMinutos min</p>
+        <form asp-action="Nueva" method="post" class="card card-body">
+            <input type="hidden" asp-for="RestauranteId" />
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="row g-3">
+                <div class="col-md-5">
+                    <label asp-for="Fecha" class="form-label"></label>
+                    <input asp-for="Fecha" type="date" min="@DateTime.Today.ToString("yyyy-MM-dd")" class="form-control" />
+                    <span asp-validation-for="Fecha" class="text-danger small"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="Hora" class="form-label"></label>
+                    <input asp-for="Hora" type="time" class="form-control" />
+                    <span asp-validation-for="Hora" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="NumeroPersonas" class="form-label"></label>
+                    <input asp-for="NumeroPersonas" type="number" min="1" max="30" class="form-control" />
+                    <span asp-validation-for="NumeroPersonas" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Comentarios" class="form-label"></label>
+                    <textarea asp-for="Comentarios" class="form-control" rows="2" maxlength="500" placeholder="Alergias, celebración, silla para bebé..."></textarea>
+                    <span asp-validation-for="Comentarios" class="text-danger small"></span>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-calendar-check"></i> Solicitar reserva</button>
+                <a class="btn btn-outline-secondary" asp-controller="Restaurantes" asp-action="Detalle" asp-route-id="@r.Id">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>

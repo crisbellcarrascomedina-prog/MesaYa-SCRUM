@@ -1,0 +1,29 @@
+@model IReadOnlyList<RolResumenViewModel>
+@{
+    ViewData["Title"] = "Roles y permisos";
+}
+<div class="mb-3">
+    <h1 class="h3 mb-0">Roles y permisos</h1>
+    <p class="text-muted small mb-0">Cada permiso tiene el formato Módulo.Acción. El administrador siempre tiene todos.</p>
+</div>
+
+<div class="row g-3">
+    @foreach (var r in Model)
+    {
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h2 class="h5 mb-1"><i class="bi bi-shield-lock"></i> @r.Nombre</h2>
+                        @if (r.Bloqueado) { <span class="badge text-bg-secondary">Fijo</span> }
+                    </div>
+                    <p class="text-muted">@r.Descripcion</p>
+                    <p class="mb-3"><strong>@r.TotalPermisos</strong> de @r.TotalCatalogo permisos</p>
+                    <a class="btn btn-outline-primary" asp-action="Editar" asp-route-id="@r.Nombre">
+                        <i class="bi bi-list-check"></i> Ver permisos
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
